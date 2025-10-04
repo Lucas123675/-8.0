@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        #game-container {
+            position: relative;
+        }
+        #game-board {
+            display: grid;
+            grid-template-columns: repeat(20, 20px);
+            grid-template-rows: repeat(20, 20px);
+            border: 2px solid #333;
+            background-color: #fff;
+        }
+        .grid-cell {
+            width: 10px;
+            height: 10px;
+            border: 1px solid #ddd;
+            box-sizing: border-box;
+        }
+        .snake {
+            background-color: #4CAF50;
+            border: 1px solid #388E3C;
+        }
+        .food {
+            background-color: #F44336;
+            border: 1px solid #D32F2F;
+            border-radius: 50%;
+        }
+        .obstacle {
+            background-color: #8A2BE2; /* 紫色 */
+            border: 1px solid #5E1BA6;
+        }
+        .game-info {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        #game-over {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+        #restart-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        /* 样式中新增方向按钮样式 */
+         #restart-btn:hover {
+            background-color: #388E3C;
+        }
+        /* 新增：触控方向按钮样式 */
+        .controls {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        /* 新增：菱形布局容器 */
+        .diamond-controls {
+            position: relative;
+            width: 180px; /* 正方形容器，保证到中心距离相等 */
+            height: 180px;
+        }
+        .diamond-controls .control-btn {
+            position: absolute;
+        }
+        /* 四个方向按钮按等距菱形分布 */
+        #btn-up {
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, 0);
+        }
+        #btn-down {
+            bottom: 0;
+            left: 50%;
+            transform: translate(-50%, 0);
+        }
+        #btn-left {
+            left: 0;
+            top: 50%;
+            transform: translate(0, -50%);
+        }
+        #btn-right {
+            right: 0;
+            top: 50%;
+            transform: translate(0, -50%);
+        }
+        .controls-center {
+            display: flex;
+            gap: 8px;
+        }
+        .control-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .control-btn:active {
+            transform: scale(0.95);
+            background-color: #388E3C;
+        }
+        .big-food {
+            background-color: #FF9800; /* 橙色，区分普通食物 */
+            border: 2px solid #F57C00;
+            border-radius: 50%;
+        }
+        .blue-food {
+            background-color: #2196F3; /* 蓝色食物 */
+            border: 2px solid #1976D2;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <h1>贪吃蛇游戏</h1>
+    <div id="game-container">
+        <div id="game-board"></div>
+        <div id="game-over">
+            <h2>游戏失败</h2>
+            <button id="restart-btn">重新开始</button>
+        </div>
+    </div>
+    <div class="game-info">
+        分数: <span id="score">0</span>
+    </div>
+    <!-- 新增：方向控制按钮（菱形分布） -->
+    <div class="controls" aria-label="方向控制">
+        <div class="diamond-controls">
+            <button id="btn-up" class="control-btn" title="上">↑</button>
+            <button id="btn-left" class="control-btn" title="左">←</button>
+            <button id="btn-right" class="control-btn" title="右">→</button>
+            <button id="btn-down" class="control-btn" title="下">↓</button>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
